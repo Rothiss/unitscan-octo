@@ -44,6 +44,7 @@ unitscan:RegisterEvent'STOP_AUTOREPEAT_SPELL' -- ranged autoattack disabled
 local BROWN = {.7, .15, .05}
 local YELLOW = {1, 1, .15}
 local CHECK_INTERVAL = 1
+local SOUND_RESTORE_DELAY = 4
 
 unitscan_targets = {}
 
@@ -52,8 +53,11 @@ do
 	
 	function unitscan.play_sound()
 		if not last_played or GetTime() - last_played > 10 then
-			SetCVar('MasterSoundEffects', 0)
-			SetCVar('MasterSoundEffects', 1)
+			if unitscan_forcesound and GetCVar('MasterSoundEffects') == '0' then
+				SetCVar('MasterSoundEffects', 1)
+				unitscan.restore_sound_value = '0'
+				unitscan.restore_sound_time = GetTime() + SOUND_RESTORE_DELAY
+			end
 			-- PlaySoundFile[[Interface\AddOns\unitscan-turtle-hc\Event_wardrum_ogre.ogg]]
 			-- PlaySoundFile[[Interface\AddOns\unitscan-turtle-hc\scourge_horn.ogg]]
 			PlaySoundFile[[Interface\AddOns\unitscan-turtle-hc\gruntling_horn_bb.ogg]]
@@ -376,6 +380,11 @@ end
 do
 	unitscan.last_check = GetTime()
 	function unitscan.UPDATE()
+		if unitscan.restore_sound_time and GetTime() >= unitscan.restore_sound_time then
+			SetCVar('MasterSoundEffects', unitscan.restore_sound_value)
+			unitscan.restore_sound_value = nil
+			unitscan.restore_sound_time = nil
+		end
 		if unitscan.scan then
 			if GetTime() - unitscan.last_check >= CHECK_INTERVAL then
 				unitscan.last_check = GetTime()
@@ -433,12 +442,23 @@ function unitscan.toggle_zonetarget(name)
 		unitscan.reloadtimer = GetTime() + 90
 	end
 end
+
+function unitscan.toggle_sound()
+	unitscan_forcesound = not unitscan_forcesound
+	if unitscan_forcesound then
+		unitscan.print('Sound override enabled: sound effects will be temporarily enabled when an alert triggers.')
+	else
+		unitscan.print('Sound override disabled: your sound settings will be respected.')
+	end
+end
 	
 SLASH_UNITSCAN1 = '/unitscan'
 function SlashCmdList.UNITSCAN(parameter)
 	local _, _, name = strfind(parameter, '^%s*(.-)%s*$')
 	
-	if name == '' then
+	if name == 'sound' then
+		unitscan.toggle_sound()
+	elseif name == '' then
 		unitscan.print("Added targets:")
 		for _, key in ipairs(unitscan.sorted_targets()) do
 			unitscan.print(key)

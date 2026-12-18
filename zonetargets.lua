@@ -858,16 +858,16 @@ function unitscan_zone_targets()
         t["Baron Charr"] = true
         t["Blazerunner"] = true
         t["Clutchmother Zavas"] = "rare"
-        t["Devilsaur"] = true
+        t["Devilsaur"] = "rare"
         t["Gruff"] = "rare"
-        t["Ironhide Devilsaur"] = true
+        t["Ironhide Devilsaur"] = "rare"
         t["King Mosh"] = "rare"
         t["Plated Stegodon"] = true
         t["Ravasaur Matriarch"] = "rare"
         t["Spiked Stegodon"] = true
         t["Stegodon"] = true
         t["Thunderstomp Stegodon"] = true
-        t["Tyrant Devilsaur"] = true
+        t["Tyrant Devilsaur"] = "rare"
         t["Uhk'loc"] = "rare"
 
     elseif zone == "Wailing Caverns" then

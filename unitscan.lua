@@ -103,15 +103,17 @@ do
 			unitscan.restoreTarget()
 		end
 
-		for name, _ in unitscan_zonetargets do
-			if strupper(name) == unitscan.target(name) then
-				unitscan.foundTarget = name		
-				unitscan.toggle_zonetarget(name)
-				unitscan.play_sound()
-				unitscan.flash.animation:Play()
-				unitscan.button:set_target()
+		for name, kind in unitscan_zonetargets do
+			if unitscan_hc or kind == 'rare' then
+				if strupper(name) == unitscan.target(name) then
+					unitscan.foundTarget = name		
+					unitscan.toggle_zonetarget(name)
+					unitscan.play_sound()
+					unitscan.flash.animation:Play()
+					unitscan.button:set_target()
+				end
+				unitscan.restoreTarget()
 			end
-			unitscan.restoreTarget()
 		end
 	end
 
@@ -443,6 +445,15 @@ function unitscan.toggle_zonetarget(name)
 	end
 end
 
+function unitscan.toggle_hc()
+	unitscan_hc = not unitscan_hc
+	if unitscan_hc then
+		unitscan.print('HC mode enabled: alerting for elites and rares.')
+	else
+		unitscan.print('HC mode disabled: alerting for rares only.')
+	end
+end
+
 function unitscan.toggle_sound()
 	unitscan_forcesound = not unitscan_forcesound
 	if unitscan_forcesound then
@@ -456,7 +467,9 @@ SLASH_UNITSCAN1 = '/unitscan'
 function SlashCmdList.UNITSCAN(parameter)
 	local _, _, name = strfind(parameter, '^%s*(.-)%s*$')
 	
-	if name == 'sound' then
+	if name == 'hc' then
+		unitscan.toggle_hc()
+	elseif name == 'sound' then
 		unitscan.toggle_sound()
 	elseif name == '' then
 		unitscan.print("Added targets:")

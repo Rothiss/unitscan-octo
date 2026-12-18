@@ -3,6 +3,6 @@
 ## Title: unitscan|cff00ff98Octo
 ## Version: 1.0.6
 ## Notes: Unit scanner with flashy alert
-## SavedVariables: unitscan_targets, unitscan_forcesound
+## SavedVariables: unitscan_targets, unitscan_forcesound, unitscan_hc
 unitscan.lua
 zonetargets.lua

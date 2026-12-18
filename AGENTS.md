@@ -17,11 +17,12 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
 ## Layout
 - `unitscan-octo.toc` — addon manifest; `## Version` lives here. Loads
   `unitscan.lua` then `zonetargets.lua`; `## SavedVariables: unitscan_targets,
-  unitscan_forcesound`.
+  unitscan_forcesound, unitscan_hc`.
 - `unitscan.lua` — frame, scan loop, alert UI, slash commands (`/unitscan`,
   `/unitscantarget`).
 - `zonetargets.lua` — data only: `unitscan_zone_targets()` resets and repopulates
-  `unitscan_zonetargets` keyed by `GetZoneText()`.
+  `unitscan_zonetargets` keyed by `GetZoneText()`. Entry values encode type:
+  rares/world-bosses are `= "rare"`, normal elites are `= true`.
 - `*.ogg` / `*.blp` — alert sound + achievement-alert textures.
 
 ## Gotchas
@@ -37,10 +38,19 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
 - Zone blocks are keyed by exact `GetZoneText()` strings, including Turtle WoW's
   custom zones (`Gilneas`, `Tel'Abim`, `Northwind`, `Lapidis Isle`). Spell zone
   names exactly — a typo silently means "never scanned".
-- To add a permanent target, add `t["Name"] = true` in the right zone block of
-  `zonetargets.lua` (not via slash command).
+- To add a permanent target, add `t["Name"] = true` (elite) or `t["Name"] = "rare"`
+  in the right zone block of `zonetargets.lua` (not via slash command).
+- `/unitscan hc` toggles hardcore mode (`unitscan_hc`, default off). Off = alert
+  only for `"rare"` zone targets; on = alert for elites too. Custom `/unitscan
+  <name>` targets always alert regardless of the toggle.
 
-## No auto-sync
-Unlike most addons in this workspace, this repo has no
-`.github/workflows/rothiss-sync.yml` — no upstream auto-merge. Changes are made
-directly on `master`.
+## Upstream sync
+`.github/workflows/rothiss-sync.yml` auto-merges upstream `RetroCro/unitscan-turtle-hc`
+(`master`) into this fork's `master` hourly (plus manual `workflow_dispatch`). A
+Discord webhook (`DISCORD_WEBHOOK_URL`) is notified on failures or real updates.
+
+This fork is diverged from upstream: it has been renamed to `unitscan-octo` and
+carries local changes (sound override, media paths). Upstream commits touching
+shared/renamed files (`unitscan.lua`, the `.toc`, `README.md`, `zonetargets.lua`)
+will conflict with the rename on the next sync — resolve manually rather than
+assuming a clean auto-merge.

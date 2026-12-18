@@ -15,8 +15,9 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
   `strfind`, `gfind`. Do not modernize to Lua 5.1+ / Retail APIs.
 
 ## Layout
-- `unitscan-turtle-hc.toc` — addon manifest; `## Version` lives here. Loads
-  `unitscan.lua` then `zonetargets.lua`; `## SavedVariables: unitscan_targets`.
+- `unitscan-octo.toc` — addon manifest; `## Version` lives here. Loads
+  `unitscan.lua` then `zonetargets.lua`; `## SavedVariables: unitscan_targets,
+  unitscan_forcesound`.
 - `unitscan.lua` — frame, scan loop, alert UI, slash commands (`/unitscan`,
   `/unitscantarget`).
 - `zonetargets.lua` — data only: `unitscan_zone_targets()` resets and repopulates
@@ -24,8 +25,8 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
 - `*.ogg` / `*.blp` — alert sound + achievement-alert textures.
 
 ## Gotchas
-- The addon folder must be named `unitscan-turtle-hc`: `unitscan.lua` hardcodes
-  `Interface\AddOns\unitscan-turtle-hc\...` for the sound and textures. Renaming
+- The addon folder must be named `unitscan-octo`: `unitscan.lua` hardcodes
+  `Interface\AddOns\unitscan-octo\...` for the sound and textures. Renaming
   the folder (or `.toc`) breaks media unless those paths are updated too.
 - Two separate target tables:
   - `unitscan_targets` — custom, user-added via `/unitscan <name>`; SavedVariables,

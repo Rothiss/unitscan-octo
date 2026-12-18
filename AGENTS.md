@@ -7,7 +7,7 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
 
 ## Verify in-game, not locally
 - No build, test, lint, or CI. Nothing runs locally.
-- Verify by `/reload` in the Turtle WoW client. `luac -p` is syntax-only and
+- Verify by `/reload` in the Octo WoW client. `luac -p` is syntax-only and
   system Lua (5.4) false-positives on valid 1.12 constructs.
 
 ## Vanilla 1.12 / Lua 5.0
@@ -35,8 +35,8 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
   - `unitscan_zonetargets` — zone data from `zonetargets.lua`; matched
     case-insensitively. Removed once found, then reloaded after 90s
     (`unitscan.reloadtimer`).
-- Zone blocks are keyed by exact `GetZoneText()` strings, including Turtle WoW's
-  custom zones (`Gilneas`, `Tel'Abim`, `Northwind`, `Lapidis Isle`). Spell zone
+- Zone blocks are keyed by exact `GetZoneText()` strings, including the custom
+  zones (`Gilneas`, `Tel'Abim`, `Northwind`, `Lapidis Isle`). Spell zone
   names exactly — a typo silently means "never scanned".
 - To add a permanent target, add `t["Name"] = true` (elite) or `t["Name"] = "rare"`
   in the right zone block of `zonetargets.lua` (not via slash command).

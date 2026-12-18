@@ -3,18 +3,18 @@
 # UnitScan-Octo (Hardcore Version)
 
 ## Description
-This fork extends [unitscan-turtle](https://github.com/GryllsAddons/unitscan-turtle) by provinding a prepopulated list of  dangerous elite mobs, rares, and other units. This version is especially useful if you're playing Turtle WoW's hardcore mode.
+This fork extends [unitscan-turtle](https://github.com/GryllsAddons/unitscan-turtle) with a prepopulated per-zone list of dangerous rares and elites for Octo WoW. By default it alerts only for rares; enable `/unitscan hc` to also alert for normal elites.
 
 ## Download
 If using the launcher use this url: https://github.com/Rothiss/unitscan-octo.git
 
 Download: [https://github.com/Rothiss/unitscan-octo/archive/refs/heads/master.zip](https://github.com/Rothiss/unitscan-octo/archive/refs/heads/master.zip)
 
-Copy folder to your Turtle WoW Addons folder ex: twmoa_1171\Interface\AddOns\unitscan-octo
+Copy the folder into your WoW client's Interface\AddOns folder, e.g. ...\Interface\AddOns\unitscan-octo
 
 Path should look like this:
 ```
-....\TWMOA_1171\
+....\<WoW>\
 ├───Interface\
 │   └───AddOns\
 │       ├───unitscan-octo\
@@ -55,6 +55,9 @@ The list of units can be found in [zone targets.lua](https://raw.githubuserconte
    
 -   Unitscan will alert you of NPC targets that you can attack and are
    alive.
+
+-   By default Unitscan alerts only for **rares**; toggle `/unitscan hc` to also
+    alert for **normal elites** (off by default).
    
 -   **Unitscan will pause scanning when in combat or when auto attack, auto shoot and wanding are active.**  
 -   **Please note unitscan will not auto target the target when it is found.**    

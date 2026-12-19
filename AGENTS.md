@@ -45,7 +45,7 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
   <name>` targets always alert regardless of the toggle.
 
 ## Upstream sync
-`.github/workflows/rothiss-sync.yml` auto-merges upstream `RetroCro/unitscan-turtle-hc`
+`.github/workflows/rothiss-sync.yml` rebases this fork onto upstream `RetroCro/unitscan-turtle-hc`
 (`master`) into this fork's `master` hourly (plus manual `workflow_dispatch`). A
 Discord webhook (`DISCORD_WEBHOOK_URL`) is notified on failures or real updates.
 
@@ -53,4 +53,13 @@ This fork is diverged from upstream: it has been renamed to `unitscan-octo` and
 carries local changes (sound override, media paths). Upstream commits touching
 shared/renamed files (`unitscan.lua`, the `.toc`, `README.md`, `zonetargets.lua`)
 will conflict with the rename on the next sync — resolve manually rather than
-assuming a clean auto-merge.
+assuming a clean rebase.
+
+## Git policy
+
+Personal-use fork — no upstream pull requests. Never run `git commit`, `git push`,
+`git pull`, `git merge`, or `git rebase`; only read-only commands (`git diff`,
+`git status`, `git log`, `git show`). Upstream sync is handled by the CI
+`rothiss-sync.yml` (rebase + Discord alert on conflict); leave committing/pushing
+to the maintainer.
+

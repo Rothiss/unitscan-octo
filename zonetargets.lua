@@ -88,6 +88,7 @@ function unitscan_zone_targets()
         t["Wandering Protector"] = true
 
     elseif zone == "Azshara" then
+        t["Tarangos"] = "rare"
         t["Antilos"] = "rare"
         t["Avalanchion"] = true
 				t["Azuregos"] = "rare"
@@ -117,6 +118,7 @@ function unitscan_zone_targets()
         t["Varo'then's Ghost"] = "rare"
 
     elseif zone == "Badlands" then
+        t["Barnabus"] = "rare"
         t["7:XT"] = "rare"
         t["Ambassador Infernus"] = true
         t["Anathemus"] = "rare"
@@ -139,10 +141,14 @@ function unitscan_zone_targets()
         t["Zaricotl"] = "rare"
 
     elseif zone == "Blackrock Depths" then
+        t["Lord Roccor"] = "rare"
+        t["Verek"] = "rare"
+        t["Warder Stilgiss"] = "rare"
         t["Panzor the Invincible"] = "rare"
         t["Pyromancer Loregrain"] = "rare"
 
     elseif zone == "Blackrock Spire" then
+        t["Goraluk Anvilcrack"] = "rare"
         t["Bannok Grimaxe"] = "rare"
         t["Burning Felguard"] = "rare"
         t["Crystal Fang"] = "rare"
@@ -155,6 +161,8 @@ function unitscan_zone_targets()
         t["Urok Doomhowl"] = "rare"
 
     elseif zone == "Blasted Lands" then
+        t["Fading Apparition"] = "rare"
+        t["Zareth Terrorblade"] = "rare"
         t["Akubar the Seer"] = "rare"
         t["Archmage Allistarj"] = true
         t["Bone Witch"] = "rare"
@@ -180,6 +188,8 @@ function unitscan_zone_targets()
         t["Teremus the Devourer"] = "rare"
 
     elseif zone == "Burning Steppes" then
+        t["Blademaster Kargron"] = "rare"
+        t["Whitestripe Tiger"] = "rare"
         t["Black Dragonspawn"] = true
         t["Black Drake"] = true
         t["Black Wyrmkin"] = true
@@ -216,6 +226,9 @@ function unitscan_zone_targets()
         t["Strider Clutchmother"] = "rare"
 
     elseif zone == "Desolace" then
+        t["Gozzo"] = "rare"
+        t["Jabiry"] = "rare"
+        t["Liang"] = "rare"
         t["Accursed Slitherblade"] = "rare"
         t["Ambereye Basilisk"] = true
         t["Ambereye Reaver"] = true
@@ -242,6 +255,8 @@ function unitscan_zone_targets()
         t["The Nameless Prophet"] = true
 
     elseif zone == "Dun Morogh" then
+        t["Bao Mao"] = "rare"
+        t["Friar Montero"] = "rare"
         t["Ben"] = "rare"
         t["Bjarn"] = "rare"
         t["Edan the Howler"] = "rare"
@@ -253,6 +268,8 @@ function unitscan_zone_targets()
         t["Vagash"] = true
 
     elseif zone == "Durotar" then
+        t["Bao Mao"] = "rare"
+        t["The Snipper"] = "rare"
         t["Captain Flat Tusk"] = "rare"
         t["Death Flayer"] = "rare"
         t["Felweaver Scornn"] = "rare"
@@ -263,6 +280,8 @@ function unitscan_zone_targets()
         t["Watch Commander Zalaphil"] = "rare"
 
     elseif zone == "Duskwood" then
+        t["Commander Felstrom"] = "rare"
+        t["Fenros"] = "rare"
         t["Dark Rider"] = true
         t["Eliza"] = true
         t["Lord Malathrom"] = "rare"
@@ -301,6 +320,10 @@ function unitscan_zone_targets()
         t["Tidelord Rrurgaz"] = true
         
     elseif zone == "Eastern Plaguelands" then
+        t["Baron Bloodbane"] = "rare"
+        t["Crusader Larsarius"] = "rare"
+        t["Mavel Brightwood"] = "rare"
+        t["Professor Lysander"] = "rare"
         t["Bloodletter"] = true
         t["Bone Witch"] = "rare"
         t["Borelgore"] = true
@@ -336,6 +359,7 @@ function unitscan_zone_targets()
         t["Zul'Brin Warpbranch"] = "rare"
 
     elseif zone == "Elwynn Forest" then
+        t["Bao Mao"] = "rare"
         t["Fedfennel"] = "rare"
         t["Forlorn Spirit"] = "rare"
         t["Gruff Swiftbite"] = "rare"
@@ -346,6 +370,7 @@ function unitscan_zone_targets()
         t["Thuros Lightfingers"] = "rare"
 
     elseif zone == "Felwood" then
+        t["Xalvic Blackclaw"] = "rare"
         t["Alshirr Banebreath"] = "rare"
         t["Death Howl"] = "rare"
         t["Dessecus"] = "rare"
@@ -360,6 +385,8 @@ function unitscan_zone_targets()
         t["The Ongar"] = "rare"
         
     elseif zone == "Feralas" then
+        t["Bethelon Wildwhisper"] = "rare"
+        t["Cenerron"] = "rare"
         t["Antilus the Soarer"] = "rare"
         t["Arash-ethis"] = "rare"
         t["Arcane Chimaerok"] = true
@@ -417,6 +444,8 @@ function unitscan_zone_targets()
         t["Writhing Mage"] = true
 
     elseif zone == "Lapidis Isle" then
+        t["Ripjaw"] = "rare"
+        t["Ruk'thok the Pyromancer"] = "rare"
         t["Twisted Water Elemental"] = true
 
     elseif zone == "Ironforge" then
@@ -446,6 +475,10 @@ function unitscan_zone_targets()
         t["Meshlok the Harvester"] = "rare"
 
     elseif zone == "Mulgore" then
+        t["Bao Mao"] = "rare"
+        t["Gozzo"] = "rare"
+        t["Jabiry"] = "rare"
+        t["Liang"] = "rare"
         t["Enforcer Emilgund"] = "rare"
         t["Ghost Howl"] = "rare"
         t["Mazzranache"] = "rare"
@@ -454,6 +487,12 @@ function unitscan_zone_targets()
         t["The Rake"] = "rare"
 
     elseif zone == "Northwind" then
+        t["Bruno"] = "rare"
+        t["Friar Montero"] = "rare"
+        t["Goldtusk"] = "rare"
+        t["Grimmen Thresher"] = "rare"
+        t["Lieutenant Grimefang"] = "rare"
+        t["Quistis the Malign"] = "rare"
         t["Dul Wolfsnarl"] = "rare"
 
     elseif zone == "Orgrimmar" then
@@ -492,6 +531,7 @@ function unitscan_zone_targets()
         t["Ironspine"] = "rare"
 
     elseif zone == "Searing Gorge" then
+        t["Explorer Ashbeard"] = "rare"
         t["Clunk"] = true
         t["Dark Iron Sentry"] = true
         t["Faulty War Golem"] = "rare"
@@ -517,6 +557,7 @@ function unitscan_zone_targets()
         t["Deathsworn Captain"] = "rare"
 
     elseif zone == "Silithus" then
+        t["Brood of Nozdormu"] = "rare"
         t["Aluntir"] = true
         t["Anubisath Conqueror"] = true
         t["Arakis"] = true
@@ -596,6 +637,8 @@ function unitscan_zone_targets()
         t["Thule Ravenclaw"] = true
 
     elseif zone == "Stonetalon Mountains" then
+        t["Blazespark"] = "rare"
+        t["Earthcaller Rezengal"] = "rare"
         t["Besseleth"] = true
         t["Bloodfury Ripper"] = true
         t["Brother Ravenoak"] = "rare"
@@ -614,6 +657,7 @@ function unitscan_zone_targets()
         t["Onyxia's Elite Guard"] = true
 
     elseif zone == "Stranglethorn Vale" then
+        t["Kin'Tozo"] = "rare"
         t["Bhag'thera"] = "rare"
         t["Colonel Kurzen"] = true
         t["Elder Saltwater Crocolisk"] = true
@@ -674,6 +718,7 @@ function unitscan_zone_targets()
         t["Zekkis"] = "rare"
 
     elseif zone == "Tanaris" then
+        t["Rooti Flamebeard"] = "rare"
         t["Bone Witch"] = "rare"
         t["Caliph Scorpidsting"] = "rare"
         t["Chronalis"] = true
@@ -702,6 +747,7 @@ function unitscan_zone_targets()
         t["Warleader Krazzilak"] = "rare"
 
     elseif zone == "Teldrassil" then
+        t["Bao Mao"] = "rare"
         t["Blackmoss the Fetid"] = "rare"
         t["Duskstalker"] = "rare"
         t["Fury Shelda"] = "rare"
@@ -776,6 +822,7 @@ function unitscan_zone_targets()
         t["Miner Johnson"] = "rare"
 
     elseif zone == "The Hinterlands" then
+        t["Jal'akar"] = "rare"
         t["Dreamtracker"] = true
         t["Emerald Ooze"] = true
         t["Gammerita"] = true
@@ -816,6 +863,7 @@ function unitscan_zone_targets()
         t["Bruegal Ironknuckle"] = "rare"
 
     elseif zone == "Thousand Needles" then
+        t["Bethelon Wildwhisper"] = "rare"
         t["Achellios the Banished"] = "rare"
         t["Arikara"] = true
         t["Death's Head Cultist"] = true
@@ -838,6 +886,10 @@ function unitscan_zone_targets()
         t["Ghost Howl"] = "rare"
 
     elseif zone == "Tirisfal Glades" then
+        t["Bao Mao"] = "rare"
+        t["Darkcaller Yanka"] = "rare"
+        t["Graypaw Alpha"] = "rare"
+        t["Shade Mage"] = "rare"
         t["Bayne"] = "rare"
         t["Deeb"] = "rare"
         t["Fallen Hero"] = true
@@ -855,6 +907,7 @@ function unitscan_zone_targets()
         t["Tormented Spirit"] = "rare"
 
     elseif zone == "Un'Goro Crater" then
+        t["Brood of Nozdormu"] = "rare"
         t["Baron Charr"] = true
         t["Blazerunner"] = true
         t["Clutchmother Zavas"] = "rare"
@@ -875,6 +928,8 @@ function unitscan_zone_targets()
         t["Trigore the Lasher"] = "rare"
 
     elseif zone == "Western Plaguelands" then
+        t["Professor Lysander"] = "rare"
+        t["The Wandering Knight"] = "rare"
         t["Araj the Summoner"] = true
         t["Crimson Elite"] = true
         t["Fallen Hero"] = true
@@ -916,6 +971,7 @@ function unitscan_zone_targets()
         t["Vultros"] = "rare"
 
     elseif zone == "Wetlands" then
+        t["Dorosh Headsplitter"] = "rare"
         t["Axtroz"] = true
         t["Balgaras the Foul"] = true
         t["Chieftain Nek'rosh"] = "rare"
@@ -941,6 +997,8 @@ function unitscan_zone_targets()
         t["Wyrmkin Firebrand"] = true
 
     elseif zone == "Winterspring" then
+        t["Mallon The Moontouched"] = "rare"
+        t["Spirit Fox"] = "rare"
         t["Azurous"] = "rare"
         t["Bone Witch"] = "rare"
         t["Brumeran"] = true
@@ -993,8 +1051,50 @@ function unitscan_zone_targets()
 				t["Widow of the Woods"] = "rare"
 
 	  elseif zone == "Tel'Abim" then
+        t["Highvale Silverback"] = "rare"
+        t["Stoneshell"] = "rare"
         t["Grimeclaw"] = "rare"
 				t["King Morogo Thunderfoot"] = "rare"
 
+    elseif zone == "Alah'Thalas" then
+        t["Tenris Mirkblood"] = "rare"
+    elseif zone == "Balor" then
+        t["Gnaws"] = "rare"
+        t["Mutated Croaker"] = "rare"
+        t["Snugg"] = "rare"
+        t["Songstress Asha"] = "rare"
+        t["Swiftbreeze"] = "rare"
+        t["Ziatajie"] = "rare"
+    elseif zone == "Blackstone Island" then
+        t["Dysfunctional Shreddertron 1200"] = "rare"
+        t["The Snipper"] = "rare"
+        t["Vanessa Moneybutton"] = "rare"
+    elseif zone == "Gillijim's Isle" then
+        t["Aquitus"] = "rare"
+        t["Embereye"] = "rare"
+    elseif zone == "Grim Reaches" then
+        t["Arashna"] = "rare"
+        t["Bagalosh"] = "rare"
+        t["Bruhm Cinderfist"] = "rare"
+        t["Dark Iron Surveillance Bot"] = "rare"
+        t["Dorosh Headsplitter"] = "rare"
+        t["Emastrasz"] = "rare"
+        t["Razorscale"] = "rare"
+    elseif zone == "Hyjal" then
+        t["Azurebeak"] = "rare"
+        t["Barkskin Fisher"] = "rare"
+        t["Shadeflayer Goliath"] = "rare"
+        t["Xalvic Blackclaw"] = "rare"
+    elseif zone == "Icepoint Rock" then
+        t["M-0L1Y"] = "rare"
+    elseif zone == "Razorfen Downs" then
+        t["Ragglesnout"] = "rare"
+    elseif zone == "Scarlet Enclave" then
+        t["Mavel Brightwood"] = "rare"
+    elseif zone == "Thalassian Highlands" then
+        t["Arcandir"] = "rare"
+        t["Kal'mantir the Mad"] = "rare"
+        t["Moonfeather"] = "rare"
+        t["Tenris Mirkblood"] = "rare"
     end
 end

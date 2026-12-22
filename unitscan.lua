@@ -185,6 +185,7 @@ function unitscan.LOAD()
 	local button = CreateFrame("Button", "unitscan_button", UIParent)
 	button:Hide()
 	unitscan.button = button
+	button:RegisterForClicks('LeftButtonDown', 'RightButtonDown')
 	button:SetPoint('BOTTOM', UIParent, 0, 148)
 	button:SetWidth(200)
 	button:SetHeight(42)
@@ -200,7 +201,7 @@ function unitscan.LOAD()
 	end)
 	button:SetScript('OnMouseUp', function()
 		this:StopMovingOrSizing()
-		this:RegisterForClicks'LeftButtonDown'
+		this:RegisterForClicks('LeftButtonDown', 'RightButtonDown')
 	end)
 	button:SetFrameStrata'FULLSCREEN_DIALOG'
 	
@@ -217,7 +218,11 @@ function unitscan.LOAD()
 		this:SetBackdropBorderColor(unpack(BROWN))
 	end)
 	button:SetScript('OnClick', function()
-		TargetByName(this:GetText(), true)
+		if arg1 == 'RightButton' then
+			this:Hide()
+		else
+			TargetByName(this:GetText(), true)
+		end
 	end)
 	function button:set_target()
 		self:SetText(UnitName'target')

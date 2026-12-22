@@ -104,7 +104,7 @@ do
 		end
 
 		for name, kind in unitscan_zonetargets do
-			if unitscan_hc or kind == 'rare' then
+			if unitscan_hc or kind == 'rare' or (kind == 'devilsaur' and unitscan_devilsaur) then
 				if strupper(name) == unitscan.target(name) then
 					unitscan.foundTarget = name		
 					unitscan.toggle_zonetarget(name)
@@ -454,6 +454,15 @@ function unitscan.toggle_hc()
 	end
 end
 
+function unitscan.toggle_devilsaur()
+	unitscan_devilsaur = not unitscan_devilsaur
+	if unitscan_devilsaur then
+		unitscan.print('Devilsaur alerts enabled in all modes.')
+	else
+		unitscan.print('Devilsaur alerts enabled only in hardcore mode.')
+	end
+end
+
 function unitscan.toggle_sound()
 	unitscan_forcesound = not unitscan_forcesound
 	if unitscan_forcesound then
@@ -469,6 +478,8 @@ function SlashCmdList.UNITSCAN(parameter)
 	
 	if name == 'hc' then
 		unitscan.toggle_hc()
+	elseif name == 'devilsaur' then
+		unitscan.toggle_devilsaur()
 	elseif name == 'sound' then
 		unitscan.toggle_sound()
 	elseif name == '' then

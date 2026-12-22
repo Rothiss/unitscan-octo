@@ -17,12 +17,13 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
 ## Layout
 - `unitscan-octo.toc` — addon manifest; `## Version` lives here. Loads
   `unitscan.lua` then `zonetargets.lua`; `## SavedVariables: unitscan_targets,
-  unitscan_forcesound, unitscan_hc`.
+  unitscan_forcesound, unitscan_hc, unitscan_devilsaur`.
 - `unitscan.lua` — frame, scan loop, alert UI, slash commands (`/unitscan`,
   `/unitscantarget`).
 - `zonetargets.lua` — data only: `unitscan_zone_targets()` resets and repopulates
   `unitscan_zonetargets` keyed by `GetZoneText()`. Entry values encode type:
-  rares/world-bosses are `= "rare"`, normal elites are `= true`.
+  rares/world-bosses are `= "rare"`, normal elites are `= true`, and the Un'Goro
+  devilsaurs are `= "devilsaur"` (HC-gated by default).
 - `*.ogg` / `*.blp` — alert sound + achievement-alert textures.
 
 ## Gotchas
@@ -43,6 +44,8 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
 - `/unitscan hc` toggles hardcore mode (`unitscan_hc`, default off). Off = alert
   only for `"rare"` zone targets; on = alert for elites too. Custom `/unitscan
   <name>` targets always alert regardless of the toggle.
+- `/unitscan devilsaur` toggles devilsaur alerts (`unitscan_devilsaur`, default
+  off). Off = devilsaurs alert only in hardcore mode; on = always alert.
 
 ## Upstream sync
 `.github/workflows/rothiss-sync.yml` rebases this fork onto upstream `RetroCro/unitscan-turtle-hc`

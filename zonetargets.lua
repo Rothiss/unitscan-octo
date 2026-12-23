@@ -672,7 +672,6 @@ function unitscan_zone_targets()
         t["Lord Sakrasis"] = "rare"
         t["Mai'Zoth"] = "rare"
         t["Mogh the Undying"] = true
-        t["Mok'rash"] = "rare"
         t["Mosh'Ogg Butcher"] = true
         t["Mosh'Ogg Lord"] = true
         t["Mosh'Ogg Mauler"] = true

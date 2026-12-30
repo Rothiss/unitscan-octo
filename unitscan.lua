@@ -76,6 +76,7 @@ do
 	local _PlaySound = PlaySound
 	local _UIErrorsFrame_OnEvent = UIErrorsFrame_OnEvent
 	local pass = function() end
+	local HAS_TOKEN_SEARCH = UnitTokenFromName ~= nil
 
 	function unitscan.reset()
 		prevTarget = nil
@@ -83,6 +84,10 @@ do
 	end
 
 	function unitscan.restoreTarget()
+		if HAS_TOKEN_SEARCH then
+			-- token-based scan never switches the target; nothing to restore
+			return
+		end
 		if prevTarget and prevTarget ~= foundTarget then
 			-- we had a target and switched away from it; restore it by name
 			PlaySound = pass
@@ -122,6 +127,26 @@ do
 	end
 
 	function unitscan.target(name)
+		if HAS_TOKEN_SEARCH then
+			return unitscan.target_by_token(name)
+		else
+			return unitscan.target_by_name(name)
+		end
+	end
+
+	function unitscan.target_by_token(name)
+		local token = UnitTokenFromName(name, true)
+		unitscan.foundToken = token
+		if not token then return nil end
+		local n = UnitName(token)
+		if UnitIsPlayer(token) then
+			return n and strupper(n)
+		elseif (not UnitIsDead(token)) and UnitCanAttack(token, "player") then
+			return n and strupper(n)
+		end
+	end
+
+	function unitscan.target_by_name(name)
 		prevTarget = UnitName("target")		
 		UIErrorsFrame_OnEvent = pass	
 		PlaySound = pass
@@ -229,10 +254,11 @@ function unitscan.LOAD()
 		end
 	end)
 	function button:set_target()
-		self:SetText(UnitName'target')
+		local token = unitscan.foundToken or 'target'
+		self:SetText(UnitName(token))
 
 		self.model:reset()
-		self.model:SetUnit'target'
+		self.model:SetUnit(token)
 
 		self:Show()
 		self.glow.animation:Play()

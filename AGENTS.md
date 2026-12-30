@@ -19,7 +19,8 @@ a per-zone list of dangerous elites/rares and flashes an alert when one is near
   `unitscan.lua` then `zonetargets.lua`; `## SavedVariables: unitscan_targets,
   unitscan_forcesound, unitscan_hc, unitscan_devilsaur`.
 - `unitscan.lua` — frame, scan loop, alert UI, slash commands (`/unitscan`,
-  `/unitscantarget`).
+  `/unitscantarget`). Scanning is dual-path: `UnitTokenFromName` (ClassicAPI,
+  target-free) when available, else a `TargetByName` + restore fallback.
 - `zonetargets.lua` — data only: `unitscan_zone_targets()` resets and repopulates
   `unitscan_zonetargets` keyed by `GetZoneText()`. Entry values encode type:
   rares/world-bosses are `= "rare"`, normal elites are `= true`, and the Un'Goro

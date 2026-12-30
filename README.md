@@ -84,4 +84,6 @@ Please Note: Targets added using /unitscan *name* will be removed from active sc
 [Codex](https://github.com/nakda/codex/tree/main) - To see target abilities in the tooltip.
 
 ## Addon Compatibility
-Unitscan uses the [TargetByName](https://wowpedia.fandom.com/wiki/API_TargetByName) function to scan through the list of targets to find an exact match. This causes the game to switch targets if the named target is nearby. Unitscan will immediately restore your original target however if you are using addons that do something when you switch targets (such as issue an alert if targets are PvP flagged) then they may trigger for the found target.
+Unitscan detects mobs by name. With [ClassicAPI](https://github.com/brues-code/ClassicAPI) installed it uses a target-free lookup (`UnitTokenFromName`), so your target is never switched while scanning.
+
+Without ClassicAPI it falls back to [TargetByName](https://wowpedia.fandom.com/wiki/API_TargetByName), which briefly switches your target to check each name and then restores it. Addons that react to target switches may still briefly see the swapped target in that fallback case.

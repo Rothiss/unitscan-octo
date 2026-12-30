@@ -83,10 +83,14 @@ do
 	end
 
 	function unitscan.restoreTarget()
-		if foundTarget and (not (prevTarget == foundTarget)) then
+		if prevTarget and prevTarget ~= foundTarget then
+			-- we had a target and switched away from it; restore it by name
 			PlaySound = pass
-			TargetLastTarget()
+			TargetByName(prevTarget, true)
 			PlaySound = _PlaySound
+		elseif not prevTarget then
+			-- we had no target; clear whatever the scan grabbed (incl. corpses)
+			ClearTarget()
 		end
 		unitscan.reset()
 	end
